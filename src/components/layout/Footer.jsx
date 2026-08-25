@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { Linkedin, Twitter, Github, Mail, MapPin } from 'lucide-react'
 import { profile } from '../../content/profile.js'
 import { Container } from '../ui/Section.jsx'
-import { emailLink } from '../../lib/links.js'
+import { emailLink, cv } from '../../lib/links.js'
 
 const icons = { linkedin: Linkedin, twitter: Twitter, github: Github }
 
@@ -57,8 +57,12 @@ export default function Footer() {
               <a href={emailLink()} className="text-ink-soft transition-colors hover:text-accent">
                 Email
               </a>
-              <a href={profile.cv} download className="text-ink-soft transition-colors hover:text-accent">
-                Download CV
+              <a
+                href={cv.href}
+                {...(cv.download ? { download: true } : {})}
+                className="text-ink-soft transition-colors hover:text-accent"
+              >
+                {cv.label}
               </a>
             </div>
           </nav>

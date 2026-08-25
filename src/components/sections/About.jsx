@@ -2,6 +2,7 @@ import { Download, Briefcase } from 'lucide-react'
 import { profile, about } from '../../content/profile.js'
 import { Section, Eyebrow } from '../ui/Section.jsx'
 import Reveal from '../ui/Reveal.jsx'
+import { cv } from '../../lib/links.js'
 
 function Portrait() {
   if (profile.headshot) {
@@ -80,12 +81,12 @@ export default function About() {
 
           <Reveal delay={0.1} className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
-              href={profile.cv}
-              download
+              href={cv.href}
+              {...(cv.download ? { download: true } : {})}
               className="tap-target inline-flex items-center justify-center gap-2 rounded-full border border-hairline-strong px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
             >
               <Download aria-hidden="true" className="h-4 w-4" />
-              Download CV
+              {cv.label}
             </a>
             <span className="flex items-center gap-2 font-mono text-xs text-ink-mute">
               <Briefcase aria-hidden="true" className="h-3.5 w-3.5" />

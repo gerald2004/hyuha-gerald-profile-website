@@ -33,8 +33,13 @@ export const profile = {
   // Leave as null and every "Book a call" button falls back to the contact section.
   calendly: null,
 
-  // ⚠️ TODO: drop your CV at public/cv.pdf — the download button is already live.
+  // ⚠️ TODO: drop your CV at public/cv.pdf, then set cvAvailable: true.
+  // Why the flag: the SPA rewrite makes any missing path return index.html, so a
+  // dead /cv.pdf would silently download a broken file instead of 404-ing. While
+  // cvAvailable is false the button stays visible but asks for the CV by email —
+  // nothing on the live site is ever broken.
   cv: '/cv.pdf',
+  cvAvailable: false,
 
   // ⚠️ TODO: drop a headshot at public/headshot.jpg.
   // Leave as null to render the "HG" monogram instead (looks good — no rush).

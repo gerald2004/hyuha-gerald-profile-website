@@ -2,7 +2,7 @@ import { MessageCircle, Mail, Calendar, ArrowUpRight, Download, Clock } from 'lu
 import { profile } from '../../content/profile.js'
 import { Container, Eyebrow } from '../ui/Section.jsx'
 import Reveal from '../ui/Reveal.jsx'
-import { whatsappLink, emailLink, bookingHref, bookingIsExternal } from '../../lib/links.js'
+import { whatsappLink, emailLink, bookingHref, bookingIsExternal, cv } from '../../lib/links.js'
 
 function Channel({ icon: Icon, label, value, href, external, primary, note }) {
   return (
@@ -105,9 +105,9 @@ export default function Contact() {
             />
             <Channel
               icon={Download}
-              label="Download CV"
+              label={cv.label}
               value="For recruiters and hiring managers"
-              href={profile.cv}
+              href={cv.href}
             />
 
             <div className="mt-3 rounded-xl border border-hairline bg-surface-1/60 p-5">

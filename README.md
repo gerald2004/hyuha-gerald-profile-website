@@ -37,8 +37,11 @@ Search the codebase for `TODO` — every one is in `src/content/profile.js`.
 1. **WhatsApp number** — `profile.whatsapp`, digits only in international format
    (e.g. `256772123456`). Then set `whatsappIsPlaceholder: false` to remove the warning shown
    on the contact card.
-2. **CV** — drop your PDF at `public/cv.pdf`. The download button is already live and will 404
-   until the file exists.
+2. **CV** — drop your PDF at `public/cv.pdf`, then set `profile.cvAvailable = true`.
+   The flag matters: the SPA rewrite makes *any* unmatched path return `index.html`, so a
+   missing `/cv.pdf` would download a renamed HTML file rather than 404. While the flag is
+   `false` the button stays visible but asks for the CV by email instead, so nothing on the
+   live site is ever broken.
 3. **Headshot** — drop a photo at `public/headshot.jpg`, then set
    `profile.headshot = '/headshot.jpg'`. Until then the About section renders an `HG` monogram.
 4. **Calendly** — set `profile.calendly` to your booking URL. While it is `null`, every
