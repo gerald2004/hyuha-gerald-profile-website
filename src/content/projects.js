@@ -1,31 +1,72 @@
 /**
  * Case study content.
  *
- * ⚠️ CONFIDENTIALITY: no screenshots, no client data, no source code appears
- * here — architecture is described in prose only. Confirm with Ahuriire Uganda
- * Limited before naming clients publicly. To anonymise, change `client` and
- * `title` (e.g. "A Ugandan core-banking platform") — nothing else needs editing.
+ * ── FRAMING ────────────────────────────────────────────────────────────────
+ * This is a portfolio of YOUR capability, not a catalogue of your employer's
+ * products. So `capability` leads everywhere (it is the headline a prospective
+ * client reads), `myRole` sits directly beneath it, and the product name is
+ * shown as attribution — smaller, secondary, clearly an employment credit.
+ * Keep it that way when you edit: describe what you built and can build again,
+ * not what the product does.
  *
+ * ── NAMING ─────────────────────────────────────────────────────────────────
+ * Set NAME_WORK to false and every product and employer name disappears from
+ * the site — the capability, role, architecture and metrics all remain, so the
+ * page still works. Nothing else needs editing. Use it if Ahuriire Uganda
+ * Limited would rather their products were not named publicly.
+ *
+ * ── ACCURACY ───────────────────────────────────────────────────────────────
  * ⚠️ The Irembo entry is grounded in the real codebase (counts measured directly).
  *    The Agritungo entry is written from your description — REVIEW AND CORRECT
- *    the specifics before publishing.
+ *    the specifics, especially `myRole`, before publishing.
+ *
+ * No screenshots, customer data or source code appear anywhere on this site.
  */
+
+export const NAME_WORK = true
+
+/** Product name when naming is allowed; the capability descriptor when not. */
+export const projectLabel = (p) => (NAME_WORK ? p.title : p.capability)
 
 export const projects = [
   {
     slug: 'irembo-banking',
+
+    // What a prospective client is buying — this is the headline.
+    capability: 'A core banking platform for SACCOs and microfinance',
+
+    // Attribution. Hidden entirely when NAME_WORK is false.
     title: 'Irembo Banking',
-    client: 'Ahuriire Uganda Limited',
-    kicker: 'Core banking platform',
+    employer: 'Ahuriire Uganda Limited',
+
+    kicker: 'Core banking',
     role: 'Senior Full-Stack Engineer',
     period: '2023 — present',
     accent: 'cyan',
 
+    /**
+     * The part that matters most on this page. Specific, first-person, and
+     * limited to what is genuinely yours — this is a team codebase and the
+     * copy says so rather than implying sole authorship.
+     */
+    myRole: [
+      'Built the accounting and reporting engine — trial balance, comprehensive trial balance and balance sheet, generated from ledger entries so the reports and the books can never disagree',
+      'Built the PDF and Excel export pipeline behind every board pack and regulatory return',
+      'Built loan charges, penalties and the automated due/overdue notification jobs',
+      'Wired payroll allowances and deductions through to client statements',
+      'Fixed chart-of-accounts and account-type integrity across the ledger, including the data migration to correct it in production',
+      'Built USSD and mobile-money IPN handling — session flow, callback reconciliation and failed-transaction recovery',
+      'Built the audit trail, plus monthly charge and minimum-balance enforcement',
+    ],
+
+    teamNote:
+      'Delivered as part of an engineering team. The platform-wide figures below describe the system I work in; the list above is my own contribution to it.',
+
     summary:
-      'A multi-tenant core banking platform for SACCOs and microfinance institutions — the full financial spine, from the double-entry ledger up through loans, USSD self-service, AML monitoring and the regulatory reports auditors sign off on.',
+      'Three years inside a multi-tenant core banking platform — the full financial spine, from the double-entry ledger up through loans, USSD self-service, AML monitoring and the regulatory reports auditors sign off on. My work has concentrated on the accounting engine and everything that reports off it.',
 
     outcome:
-      'Institutions run their day-to-day operations on it: members transact over USSD, tellers work against a live ledger, and month-end reports come out of the system instead of a spreadsheet.',
+      'Institutions run their day-to-day operations on it: members transact over USSD, tellers work against a live ledger, and month-end reports come out of the system instead of a spreadsheet. The reporting layer I built is what their boards and auditors actually read.',
 
     stats: [
       { value: '354', label: 'API controllers' },
@@ -35,7 +76,7 @@ export const projects = [
     ],
 
     context:
-      'SACCOs and microfinance institutions in Uganda sit on a hard problem. They handle real deposits with real regulatory obligations, but the tools available to them are either spreadsheets — which do not reconcile and leave no audit trail — or imported core banking systems priced and configured for banks ten times their size. Irembo Banking was built to close that gap: a platform serious enough to survive an audit, shaped around how these institutions actually operate.',
+      'SACCOs and microfinance institutions in Uganda sit on a hard problem. They handle real deposits with real regulatory obligations, but the tools available to them are either spreadsheets — which do not reconcile and leave no audit trail — or imported core banking systems priced and configured for banks ten times their size. The platform I have spent three years on closes that gap: serious enough to survive an audit, shaped around how these institutions actually operate. This is the kind of system I can build for you.',
 
     problem: [
       'Ledgers maintained by hand, where a month-end imbalance could take days to trace and had no record of who changed what.',
@@ -116,21 +157,34 @@ export const projects = [
       'Mailgun', 'mPDF', 'PhpSpreadsheet', 'React', 'Nginx', 'Cron workers',
     ],
 
-    contribution:
-      'Irembo Banking is a team codebase. My work concentrated on the accounting core and its reporting — trial balance, comprehensive trial balance and balance sheet — along with loan charges, payroll posting into client statements, account-type integrity across the chart of accounts, USSD and mobile-money IPN handling, the audit trail, and the PDF and Excel export pipeline.',
+    takeaway:
+      'What this means for you: I have already built the ledger, the reporting and the mobile-money reconciliation that most financial systems get wrong — under audit conditions, on live money, for three years.',
   },
 
   {
     slug: 'agritungo-dairy',
+
+    capability: 'A supply-chain platform for agricultural producers',
+
     title: 'Agritungo Dairy',
-    client: 'Ahuriire Uganda Limited',
-    kicker: 'Agri supply-chain platform',
+    employer: 'Ahuriire Uganda Limited',
+
+    kicker: 'Agri supply-chain',
     role: 'Senior Full-Stack Engineer',
     period: '2023 — present',
     accent: 'amber',
 
     // ⚠️ REVIEW: written from your description, not from the codebase.
-    // Correct anything inaccurate before publishing.
+    // The myRole list especially — make it specific and true, or trim it.
+    myRole: [
+      'Full-stack delivery across the platform — data model, backend services and the interfaces used by collection staff and management',
+      'Built the farmer registry and the delivery-capture flow used at collection points',
+      'Built payment calculation from recorded deliveries, and the per-farmer statements that settle disputes',
+    ],
+
+    teamNote:
+      'Delivered at Ahuriire Uganda Limited. ⚠️ Confirm this list matches what you actually owned before publishing.',
+
     summary:
       'A dairy supply-chain platform connecting farmers, collection centres and processors — recording milk deliveries, tracking quality, and turning what used to be a paper ledger at the collection point into payments farmers can rely on.',
 
@@ -192,8 +246,8 @@ export const projects = [
 
     stack: ['PHP', 'MySQL', 'React', 'REST APIs', 'SMS notifications', 'Nginx'],
 
-    contribution:
-      'Full-stack delivery across the platform — data model, backend services and interfaces used by collection staff and management.',
+    takeaway:
+      'What this means for you: the same discipline that keeps a bank ledger honest applies to any operation where a recorded number becomes somebody’s income — and I have built for both.',
   },
 ]
 

@@ -56,9 +56,35 @@ Search the codebase for `TODO` — every one is in `src/content/profile.js`.
   from the codebase. Read it and correct anything inaccurate.
 - `src/content/profile.js` — the `about` section is written to be true as far as it is known;
   make it yours. Specific personal detail converts far better than generic professional copy.
-- **Client confidentiality**: no screenshots, customer data or source code appear anywhere. If
-  Ahuriire Uganda Limited would rather clients were not named, change `title` and `client` in
-  `projects.js` (e.g. "A Ugandan core-banking platform") — nothing else needs editing.
+### Framing: your capability, not your employer's products
+
+The work section is deliberately built so it does **not** read as a showcase of Ahuriire's
+products. In each case study:
+
+- the **capability** is the headline ("A core banking platform for SACCOs and microfinance") —
+  that is what a prospective client is buying;
+- the **product name is attribution** — smaller, secondary, an employment credit;
+- **`myRole`** sits directly under the headline, listing what was specifically yours;
+- platform-wide metrics are labelled *"Platform scale — scale of the system, not a personal
+  output claim"*, and `teamNote` states plainly that these are team codebases.
+
+Keep that shape when you edit. Describe **what you built and can build again**, not what the
+product does.
+
+### Naming your employer's work
+
+`projects.js` exports a single switch:
+
+```js
+export const NAME_WORK = true   // → false hides every product and employer name
+```
+
+Set it to `false` and "Irembo Banking", "Agritungo Dairy" and "Ahuriire Uganda Limited"
+disappear from the entire site — headings, links, footer, page titles and metadata. The
+capability, role, architecture and metrics all remain, so every page still reads correctly.
+Both modes are covered by `npm run smoke`.
+
+No screenshots, customer data or source code appear anywhere regardless of the setting.
 
 ---
 

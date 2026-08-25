@@ -9,6 +9,7 @@ import { StaticRouter } from 'react-router'
 import { Routes, Route } from 'react-router-dom'
 import App from '../src/App.jsx'
 import CaseStudy from '../src/pages/CaseStudy.jsx'
+import { projects, projectLabel, NAME_WORK } from '../src/content/projects.js'
 
 const routes = ['/', '/work/irembo-banking', '/work/agritungo-dairy', '/nope']
 
@@ -39,8 +40,10 @@ for (const slug of ['irembo-banking', 'agritungo-dairy']) {
         </Routes>
       </StaticRouter>,
     )
-    const title = slug === 'irembo-banking' ? 'Irembo Banking' : 'Agritungo Dairy'
-    if (!html.includes(title)) throw new Error(`rendered but missing "${title}"`)
+    const p = projects.find((x) => x.slug === slug)
+    for (const needle of [projectLabel(p), 'My role']) {
+      if (!html.includes(needle)) throw new Error(`rendered but missing "${needle}"`)
+    }
     console.log(`  ok   case study: ${slug.padEnd(18)} ${html.length} chars`)
   } catch (err) {
     failed = true
@@ -61,11 +64,14 @@ const expected = [
   'Mbarara',
   'Core banking &amp; SACCO systems',
   'Website design &amp; build',
-  'Irembo Banking',
-  'Agritungo Dairy',
+  ...projects.map(projectLabel),
   'Book a free 30-min call',
   'hyuhagerald9@gmail.com',
   'wa.me',
+  // The work must read as personal capability, not an employer product page.
+  'My role',
+  'core banking platform for SACCOs',
+  'Platform scale',
 ]
 
 for (const needle of expected) {

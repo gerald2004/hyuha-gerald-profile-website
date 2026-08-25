@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Linkedin, Twitter, Github, Mail, MapPin } from 'lucide-react'
 import { profile } from '../../content/profile.js'
+import { projects, projectLabel } from '../../content/projects.js'
 import { Container } from '../ui/Section.jsx'
 import { emailLink, cv } from '../../lib/links.js'
 
@@ -48,12 +49,15 @@ export default function Footer() {
               <span className="mb-1 font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-ink-mute">
                 Work
               </span>
-              <Link to="/work/irembo-banking" className="text-ink-soft transition-colors hover:text-accent">
-                Irembo Banking
-              </Link>
-              <Link to="/work/agritungo-dairy" className="text-ink-soft transition-colors hover:text-accent">
-                Agritungo Dairy
-              </Link>
+              {projects.map((p) => (
+                <Link
+                  key={p.slug}
+                  to={`/work/${p.slug}`}
+                  className="text-ink-soft transition-colors hover:text-accent"
+                >
+                  {projectLabel(p)}
+                </Link>
+              ))}
               <a href={emailLink()} className="text-ink-soft transition-colors hover:text-accent">
                 Email
               </a>

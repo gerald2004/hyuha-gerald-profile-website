@@ -1,6 +1,6 @@
 import { useParams, Link, Navigate } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
-import { projects, getProject } from '../content/projects.js'
+import { projects, getProject, projectLabel, NAME_WORK } from '../content/projects.js'
 import { profile } from '../content/profile.js'
 import { useSeo } from '../hooks/useSeo.js'
 import { Container, Eyebrow, Rule } from '../components/ui/Section.jsx'
@@ -53,12 +53,47 @@ export default function CaseStudy() {
             </span>
           </div>
 
-          <h1 className="mt-6 text-[length:var(--text-h1)]">{project.title}</h1>
+          {/* Capability is the headline; the product name is a credit beneath it. */}
+          <h1 className="mt-6 text-[length:var(--text-h1)]">{project.capability}</h1>
+          {NAME_WORK && (
+            <p className="mt-4 font-mono text-sm text-ink-mute">
+              {project.title} · {project.employer}
+            </p>
+          )}
+
           <p className="mt-6 max-w-2xl text-[length:var(--text-lead)] leading-relaxed text-ink-soft">
             {project.summary}
           </p>
 
-          <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-hairline bg-hairline sm:grid-cols-4">
+          {/* My role, stated up front rather than buried at the bottom. */}
+          <div
+            className={`mt-10 rounded-2xl border p-7 sm:p-8 ${
+              isWarm ? 'border-warm/25 bg-warm-glow' : 'border-accent/25 bg-accent-glow'
+            }`}
+          >
+            <Eyebrow>My role</Eyebrow>
+            <ul className="mt-5 space-y-3">
+              {project.myRole.map((r) => (
+                <li key={r} className="flex items-start gap-3.5 leading-relaxed text-ink">
+                  <span
+                    aria-hidden="true"
+                    className={`mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full ${
+                      isWarm ? 'bg-warm' : 'bg-accent'
+                    }`}
+                  />
+                  {r}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 border-t border-hairline pt-4 text-sm leading-relaxed text-ink-mute">
+              {project.teamNote}
+            </p>
+          </div>
+
+          <p className="mt-12 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-ink-mute">
+            Platform scale
+          </p>
+          <div className="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-hairline bg-hairline sm:grid-cols-4">
             {project.stats.map((s) => (
               <div key={s.label} className="bg-surface-1 px-5 py-6">
                 <div className={`font-mono text-xl font-semibold leading-none sm:text-2xl ${accentText}`}>
@@ -102,8 +137,12 @@ export default function CaseStudy() {
 
         {/* ── What I built ─────────────────────────────────────────────────── */}
         <Reveal>
-          <Eyebrow>What I built</Eyebrow>
+          <Eyebrow>The platform</Eyebrow>
           <h2 className="mt-5 text-[length:var(--text-h2)]">The system, module by module</h2>
+          <p className="mt-5 max-w-2xl leading-relaxed text-ink-soft">
+            The full scope of what the platform does — so you can judge the kind of system I work
+            in day to day. My own contribution is the list at the top of this page.
+          </p>
         </Reveal>
 
         <div className="mt-10 space-y-px overflow-hidden rounded-2xl border border-hairline bg-hairline">
@@ -161,8 +200,8 @@ export default function CaseStudy() {
           </Reveal>
 
           <Reveal delay={0.06}>
-            <Eyebrow>My contribution</Eyebrow>
-            <p className="mt-5 leading-relaxed text-ink-soft">{project.contribution}</p>
+            <Eyebrow>What this means for you</Eyebrow>
+            <p className="mt-5 leading-relaxed text-ink-soft">{project.takeaway}</p>
           </Reveal>
         </div>
 
@@ -189,8 +228,10 @@ export default function CaseStudy() {
               <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ink-mute">
                 Next case study
               </span>
-              <span className="mt-2 block text-lg font-semibold">{next.title}</span>
-              <span className="mt-0.5 block text-sm text-ink-soft">{next.kicker}</span>
+              <span className="mt-2 block text-lg font-semibold">{next.capability}</span>
+              <span className="mt-0.5 block text-sm text-ink-soft">
+                {NAME_WORK ? next.title : next.kicker}
+              </span>
             </span>
             <ArrowRight
               aria-hidden="true"
@@ -230,7 +271,7 @@ export default function CaseStudy() {
 
 function CaseStudySeo({ project }) {
   useSeo({
-    title: `${project.title} — ${project.kicker} case study | ${profile.name}`,
+    title: `${projectLabel(project)} — case study | ${profile.name}`,
     description: project.summary,
     url: `${profile.siteUrl}/work/${project.slug}`,
   })
