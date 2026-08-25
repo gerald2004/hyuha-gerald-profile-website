@@ -1,0 +1,193 @@
+@import 'tailwindcss';
+
+/* ───────────────────────────────────────────────────────────────────────────
+   DESIGN TOKENS — dark fintech / engineered
+   Surface ramp, single electric accent, warm secondary used sparingly.
+   ─────────────────────────────────────────────────────────────────────────── */
+@theme {
+  --color-void: #07090c;
+  --color-surface: #0a0c10;
+  --color-surface-1: #12151b;
+  --color-surface-2: #1a1f27;
+  --color-surface-3: #232932;
+
+  --color-hairline: rgba(255, 255, 255, 0.07);
+  --color-hairline-strong: rgba(255, 255, 255, 0.14);
+
+  --color-ink: #f2f5f8;
+  --color-ink-soft: #a9b4c2;
+  --color-ink-mute: #6c7887;
+
+  --color-accent: #22d3ee;
+  --color-accent-deep: #0891b2;
+  --color-accent-glow: rgba(34, 211, 238, 0.14);
+
+  --color-warm: #f59e0b;
+  --color-warm-glow: rgba(245, 158, 11, 0.12);
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --text-display: clamp(2.5rem, 7.2vw, 5.5rem);
+  --text-h1: clamp(2rem, 5.2vw, 3.5rem);
+  --text-h2: clamp(1.75rem, 4vw, 2.75rem);
+  --text-h3: clamp(1.25rem, 2.4vw, 1.6rem);
+  --text-lead: clamp(1.0625rem, 1.9vw, 1.3125rem);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────── */
+
+@layer base {
+  * {
+    border-color: var(--color-hairline);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* offset for the sticky nav when jumping to an anchor */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Nothing may ever scroll sideways. `clip` rather than `hidden` — `hidden`
+       turns body into a scroll container, which silently kills position: sticky
+       (used by the About sidebar). */
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.0625rem;
+    }
+  }
+
+  h1, h2, h3, h4 {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-void);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Respect the user's motion preference — everything stills. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Faint engineering grid used behind the hero and contact band */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .bg-grid-fine {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  /* Radial fade so the grid dissolves rather than ending in a hard edge */
+  .mask-radial {
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+
+  .text-gradient {
+    background: linear-gradient(180deg, var(--color-ink) 0%, #8fa0b3 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .accent-glow {
+    box-shadow: 0 0 0 1px var(--color-hairline), 0 0 40px -8px var(--color-accent-glow);
+  }
+
+  /* Hairline that fades out at both ends — used as section dividers */
+  .rule-fade {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--color-hairline-strong) 20%,
+      var(--color-hairline-strong) 80%,
+      transparent
+    );
+  }
+}
+
+@layer utilities {
+  .tap-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Reserve space for the mobile sticky CTA bar so nothing hides behind it */
+  .pb-safe-cta {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 768px) {
+    .pb-safe-cta {
+      padding-bottom: 0;
+    }
+  }
+
+  .animate-marquee {
+    animation: marquee 42s linear infinite;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 3.2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+}

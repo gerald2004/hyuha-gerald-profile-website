@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-ssr
+.smoke
+.vercel
+.env
+.env.local
+*.local
+.DS_Store
+*.log
