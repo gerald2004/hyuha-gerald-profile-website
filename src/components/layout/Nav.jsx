@@ -58,19 +58,9 @@ export default function Nav() {
           className="tap-target group flex items-center gap-2.5"
           aria-label={`${profile.name} — home`}
         >
-          {profile.headshot ? (
-            <img
-              src={profile.headshot}
-              alt=""
-              width="32"
-              height="32"
-              className="h-8 w-8 rounded-full border border-accent/40 object-cover"
-            />
-          ) : (
-            <span className="flex h-8 w-8 items-center justify-center rounded-md border border-accent/40 bg-accent-glow font-mono text-[0.6875rem] font-bold tracking-tight text-accent">
-              {profile.initials}
-            </span>
-          )}
+          <span className="flex h-8 w-8 items-center justify-center rounded-md border border-accent/40 bg-accent-glow font-mono text-[0.6875rem] font-bold tracking-tight text-accent">
+            {profile.initials}
+          </span>
           <span className="text-[0.9375rem] font-semibold tracking-tight">{profile.name}</span>
         </Link>
 
