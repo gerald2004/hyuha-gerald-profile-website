@@ -10,11 +10,11 @@ function Portrait() {
       <img
         src={profile.headshot}
         alt={`${profile.name}, ${profile.role}`}
-        width="480"
-        height="600"
+        width="432"
+        height="432"
         loading="lazy"
         decoding="async"
-        className="aspect-[4/5] w-full rounded-2xl border border-hairline object-cover"
+        className="aspect-square w-full rounded-2xl border border-hairline object-cover"
       />
     )
   }

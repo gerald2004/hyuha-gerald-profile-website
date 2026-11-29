@@ -17,9 +17,20 @@ export default function Footer() {
         <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-sm">
             <Link to="/" className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-md border border-accent/40 bg-accent-glow font-mono text-[0.6875rem] font-bold text-accent">
-                {profile.initials}
-              </span>
+              {profile.headshot ? (
+                <img
+                  src={profile.headshot}
+                  alt=""
+                  width="32"
+                  height="32"
+                  loading="lazy"
+                  className="h-8 w-8 rounded-full border border-accent/40 object-cover"
+                />
+              ) : (
+                <span className="flex h-8 w-8 items-center justify-center rounded-md border border-accent/40 bg-accent-glow font-mono text-[0.6875rem] font-bold text-accent">
+                  {profile.initials}
+                </span>
+              )}
               <span className="font-semibold tracking-tight">{profile.name}</span>
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-ink-mute">

@@ -40,9 +40,8 @@ export const profile = {
   cv: '/cv.pdf',
   cvAvailable: false,
 
-  // ⚠️ TODO: drop a headshot at public/headshot.jpg.
-  // Leave as null to render the "HG" monogram instead (looks good — no rush).
-  headshot: null,
+  // Photo in public/. Set to null to fall back to the "HG" monogram.
+  headshot: '/headshot.jpg',
 
   socials: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hyuha-gerald-6bb395162/', icon: 'linkedin' },
