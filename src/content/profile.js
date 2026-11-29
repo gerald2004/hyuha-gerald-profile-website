@@ -21,10 +21,9 @@ export const profile = {
 
   email: 'hyuhagerald9@gmail.com',
 
-  // ⚠️ TODO: replace with your real number in international format, digits only.
-  // Example: '256700000000'  → used to build https://wa.me/<number>
-  whatsapp: '256700000000',
-  whatsappIsPlaceholder: true, // set false once the number above is real
+  // International format, digits only → used to build https://wa.me/<number>
+  whatsapp: '256758732625',
+  whatsappIsPlaceholder: false,
 
   whatsappMessage:
     "Hello Gerald, I found your website. I'd like to talk about a project.",
