@@ -51,7 +51,7 @@ export const profile = {
   ],
 
   // Site metadata
-  siteUrl: 'https://hyuhagerald.vercel.app', // ⚠️ TODO: update if you buy a domain
+  siteUrl: 'https://hyuha-gerald-profile-website.vercel.app', // ⚠️ TODO: update if you buy a domain
   tagline: 'I build the banking systems institutions run their money through.',
   metaDescription:
     'Hyuha Gerald — Senior full-stack engineer in Mbarara, Uganda. Three years building production core-banking and SACCO software: double-entry ledgers, loans, USSD, mobile money, AML and regulatory reporting.',
