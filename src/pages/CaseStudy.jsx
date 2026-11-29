@@ -271,7 +271,7 @@ export default function CaseStudy() {
 
 function CaseStudySeo({ project }) {
   useSeo({
-    title: `${projectLabel(project)} — case study | ${profile.name}`,
+    title: `${projectLabel(project)} — case study | ${profile.name} (${profile.alternateName})`,
     description: project.summary,
     url: `${profile.siteUrl}/work/${project.slug}`,
   })

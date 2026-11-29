@@ -74,7 +74,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col-reverse items-start gap-6 border-t border-hairline pt-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono text-xs text-ink-mute">
-            © {year} {profile.name}. Built with React.
+            © {year} {profile.name} ({profile.alternateName}). Built with React.
           </p>
 
           <ul className="flex items-center gap-2">

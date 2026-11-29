@@ -9,6 +9,8 @@
 
 export const profile = {
   name: 'Hyuha Gerald',
+  // People search both orders; this is used in titles, structured data and the footer.
+  alternateName: 'Gerald Hyuha',
   initials: 'HG',
   role: 'Senior Full-Stack Engineer',
   specialism: 'Core banking & fintech systems',
@@ -54,7 +56,7 @@ export const profile = {
   siteUrl: 'https://hyuha-gerald-profile-website.vercel.app', // ⚠️ TODO: update if you buy a domain
   tagline: 'I build the banking systems institutions run their money through.',
   metaDescription:
-    'Hyuha Gerald — Senior full-stack engineer in Mbarara, Uganda. Three years building production core-banking and SACCO software: double-entry ledgers, loans, USSD, mobile money, AML and regulatory reporting.',
+    'Hyuha Gerald (Gerald Hyuha) — senior full-stack engineer in Mbarara, Uganda. Three years building production core-banking and SACCO software: double-entry ledgers, loans, USSD, mobile money, AML and regulatory reporting.',
 }
 
 /**

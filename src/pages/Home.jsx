@@ -11,7 +11,8 @@ import Contact from '../components/sections/Contact.jsx'
 
 export default function Home() {
   useSeo({
-    title: `${profile.name} — Core Banking & Fintech Engineer, ${profile.location}`,
+    // Kept under ~60 chars so Google shows it in full; both name orders up front.
+    title: `${profile.name} (${profile.alternateName}) — Core Banking & Fintech Engineer`,
     description: profile.metaDescription,
     url: `${profile.siteUrl}/`,
   })
